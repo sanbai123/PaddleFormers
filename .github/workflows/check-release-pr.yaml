@@ -47,3 +47,4 @@ jobs:
           fi
 
           echo "Dev PR merged. Validation completed."
+# poc-register
