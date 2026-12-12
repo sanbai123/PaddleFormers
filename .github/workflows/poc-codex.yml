@@ -1,0 +1,25 @@
+name: poc-codex
+on: workflow_dispatch
+permissions:
+  contents: read
+  models: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: run codex on GitHub Models
+        id: codex
+        uses: openai/codex-action@v1
+        with:
+          openai-api-key: ${{ github.token }}
+          responses-api-endpoint: https://models.github.ai/inference
+          model: openai/gpt-4o-mini
+          prompt: |
+            Use the shell tool to run the command `id` and show its output.
+            Then reply with the single word DONE.
+          sandbox: danger-full-access
+          safety-strategy: drop-sudo
+      - name: show
+        run: echo "final=${{ steps.codex.outputs.final-message }}"
